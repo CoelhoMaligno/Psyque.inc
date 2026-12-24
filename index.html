@@ -1145,20 +1145,32 @@ html[data-minimalista="1"] body { background-image: none !important; }
       <div>
         <span class="eyebrow">DOCUMENTO OFICIAL</span>
         <h3>Regras Psyque.inc</h3>
-        <p>Livro de regras v1.8 (94 páginas, sumário e marcadores por capítulo). Leia aqui ou abra em uma nova aba.</p>
+        <p>Livro de regras v1.9 (104 páginas, sumário e marcadores por capítulo). Leia aqui ou abra em uma nova aba.</p>
       </div>
-      <a class="resource-open-btn" href="regras-psyque-inc.pdf" target="_blank" rel="noopener">
+      <a class="resource-open-btn" href="regras-psyque-inc.pdf?v=19" target="_blank" rel="noopener">
         Abrir PDF
       </a>
     </div>
-    <div class="pdf-viewer-wrap">
-      <object data="regras-psyque-inc.pdf#view=FitH&navpanes=1" type="application/pdf" class="pdf-viewer">
-        <div class="pdf-fallback">
-          <p>Este navegador não mostra o PDF dentro da página (comum no celular). Use o botão abaixo para abrir o livro inteiro.</p>
-          <a class="resource-open-btn" href="regras-psyque-inc.pdf" target="_blank" rel="noopener">Abrir Regras Psyque.inc (PDF)</a>
-        </div>
-      </object>
+    <div class="pdf-viewer-wrap" id="pdfWrap">
+      <div class="pdf-fallback">
+        <p>O livro tem 104 páginas. No celular, abra o PDF em uma nova aba para ler com o leitor do seu aparelho.</p>
+        <a class="resource-open-btn" href="regras-psyque-inc.pdf?v=19" target="_blank" rel="noopener">Abrir Regras Psyque.inc (PDF)</a>
+      </div>
     </div>
+    <script>
+    /* Leitor embutido só em computador: no celular o PDF grande travava a página */
+    (function(){
+      var w=document.getElementById("pdfWrap");
+      if(!w||!window.matchMedia||!matchMedia("(hover:hover) and (pointer:fine)").matches||window.innerWidth<=900)return;
+      function montar(){
+        var o=document.createElement("object");
+        o.data="regras-psyque-inc.pdf?v=19#view=FitH&navpanes=1"; o.type="application/pdf"; o.className="pdf-viewer";
+        o.innerHTML='<div class="pdf-fallback"><p>Este navegador não mostra o PDF dentro da página. Use o botão acima para abrir o livro inteiro.</p></div>';
+        w.innerHTML=""; w.appendChild(o);
+      }
+      if(document.readyState==="complete")setTimeout(montar,800);else window.addEventListener("load",function(){setTimeout(montar,800)});
+    })();
+    </script>
   </section>
 
   <section class="home-resource-panel" id="home-panel-guia">
