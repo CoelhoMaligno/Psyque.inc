@@ -4436,6 +4436,8 @@ html[data-fich][data-fich][data-fich][data-fich] body ::placeholder{color:var(--
 /* botão da ficha recolhe também as abas de pasta */
 html.fich-min[data-fich][data-fich][data-fich][data-fich] body:has(#pacientes.active) .tabs{display:none!important}
 html.fich-min[data-fich][data-fich][data-fich][data-fich] body:has(#pacientes.active) .topbar{padding-bottom:8px!important}
+/* celular: o menu hambúrguer abre as abas mesmo com a barra da ficha recolhida */
+html.fich-min[data-fich][data-fich][data-fich][data-fich] body:has(#pacientes.active) .tabs.mobile-open{display:flex!important}
 
 </style>
 <script id="psyque-v3">
